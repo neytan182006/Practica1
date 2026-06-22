@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"/>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"/>
+
+        <section class="p-3">
+            <div class="row p-3">
+                <div class="col-md-3 mb-3" th:each="s : ${suculentas}">
+                    <div class="card h-100">
+                        <img th:src="@{${s.rutaImagen}}" class="card-img-top" alt="noData" style="height:180px;object-fit:cover;"/>
+                        <div class="card-body">
+                            <h5 class="card-title">[[${s.nombreComun}]]</h5>
+                            <p class="card-text text-muted">[[${s.nombreCientifico}]]</p>
+                            <p class="card-text">[[#{suculenta.precioEstimado}]]: [[${#numbers.formatCurrency(s.precioEstimado)}]]</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center p-2" th:if="${suculentas == null or suculentas.empty}">
+                    <span>[[#{lista.vacia}]]</span>
+                </div>
+            </div>
+        </section>
+
+        <section th:replace="~{general/fragmentos :: mostrarToast}"/>
+
+        <footer th:replace="~{general/fragmentos :: footer}"/>
+    </body>
+</html>
